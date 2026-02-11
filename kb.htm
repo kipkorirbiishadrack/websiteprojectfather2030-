@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .form-container {
+            background-color: #1e3a8a; /* Dark Blue */
+            width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 2px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: normal;
+            color: #ffffff;
+        }
+        
+        .form-content {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 2px;
+        }
+        
+        .form-row {
+            display: flex;
+            margin-bottom: 30px;
+            gap: 50px;
+        }
+        
+        .form-group {
+            flex: 1;
+        }
+        
+        .label-bold {
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: block;
+            font-size: 14px;
+            color: #000000;
+        }
+        
+        .regular-label {
+            margin-bottom: 8px;
+            display: block;
+            font-size: 14px;
+            color: #000000;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"] {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            font-size: 14px;
+            background-color: white;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #1e3a8a;
+        }
+        
+        /* Date input styling */
+        .date-inputs {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .date-inputs input {
+            width: 45px;
+            text-align: center;
+        }
+        
+        .date-slash {
+            color: #333;
+            margin: 0 2px;
+        }
+        
+        /* Gender dropdown */
+        select {
+            width: 120px;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            font-size: 14px;
+            background-color: white;
+            color: #333;
+        }
+        
+        /* Divider */
+        .divider {
+            height: 1px;
+            background-color: #e0e0e0;
+            margin: 30px 0;
+            width: 100%;
+        }
+        
+        /* Checkbox groups - ORANGE STYLE */
+        .checkbox-group {
+            margin-top: 5px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        
+        /* Custom orange checkboxes */
+        .checkbox-item input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #ff9800;
+            border-radius: 3px;
+            margin-right: 10px;
+            position: relative;
+            cursor: pointer;
+            background-color: white;
+        }
+        
+        .checkbox-item input[type="checkbox"]:checked {
+            background-color: #ff9800;
+        }
+        
+        .checkbox-item input[type="checkbox"]:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .checkbox-item input[type="checkbox"]:hover {
+            border-color: #ff7b00;
+        }
+        
+        .checkbox-item label {
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+        }
+        
+        /* Password section */
+        .password-section .form-row {
+            margin-bottom: 0;
+        }
+        
+        /* Buttons - ORANGE STYLE */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 10px 35px;
+            border: none;
+            border-radius: 2px;
+            font-size: 14px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        #submit-btn {
+            background-color: #ff9800; /* Orange */
+        }
+        
+        #submit-btn:hover {
+            background-color: #ff7b00; /* Darker Orange */
+        }
+        
+        #reset-btn {
+            background-color: #ff9800; /* Orange */
+        }
+        
+        #reset-btn:hover {
+            background-color: #ff7b00; /* Darker Orange */
+        }
+        
+        /* Placeholder text */
+        ::placeholder {
+            color: #999;
+            opacity: 1;
+        }
+        
+        /* Specific email placeholder */
+        #email::placeholder {
+            color: #666;
+        }
+        
+        /* Focus styles to match dark blue */
+        input:focus,
+        select:focus {
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 1px #1e3a8a;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Application Form</h1>
+        
+        <div class="form-content">
+            <!-- First Name and Last Name -->
+            <div class="form-row">
+                <div class="form-group">
+                    <span class="label-bold">First Name:</span>
+                    <input type="text" id="firstName">
+                </div>
+                <div class="form-group">
+                    <span class="regular-label">Last Name:</span>
+                    <input type="text" id="lastName">
+                </div>
+            </div>
+            
+            <!-- Date of Birth and Age -->
+            <div class="form-row">
+                <div class="form-group">
+                    <span class="label-bold">Date of birth:</span>
+                    <div class="date-inputs">
+                        <input type="text" id="month" placeholder="mm" maxlength="2">
+                        <span class="date-slash">/</span>
+                        <input type="text" id="day" placeholder="dd" maxlength="2">
+                        <span class="date-slash">/</span>
+                        <input type="text" id="year" placeholder="yyyy" maxlength="4">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <span class="label-bold">Age:</span>
+                    <input type="number" id="age">
+                </div>
+            </div>
+            
+            <!-- Gender and Email -->
+            <div class="form-row">
+                <div class="form-group">
+                    <span class="label-bold">Gender:</span>
+                    <div>
+                        <select id="gender">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <span class="label-bold">Email Address:</span>
+                    <input type="email" id="email" placeholder="Enter email address">
+                </div>
+            </div>
+            
+            <!-- Divider -->
+            <div class="divider"></div>
+            
+            <!-- Positions Available - Orange Checkboxes -->
+            <div class="form-group">
+                <span class="label-bold">Positions Available:</span>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="junior" name="position">
+                        <label for="junior">Junior Developer</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="mid" name="position">
+                        <label for="mid">Mid-level Developer</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="senior" name="position">
+                        <label for="senior">Senior Developer</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Programming Languages - Orange Checkboxes -->
+            <div class="form-group" style="margin-top: 20px;">
+                <span class="label-bold">Programming Languages:</span>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="java" name="language">
+                        <label for="java">Java</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="javascript" name="language">
+                        <label for="javascript">JavaScript</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="python" name="language">
+                        <label for="python">Python</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Password Section -->
+            <div class="password-section" style="margin-top: 20px;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <span class="label-bold">Password:</span>
+                        <input type="password" id="password">
+                    </div>
+                    <div class="form-group">
+                        <span class="label-bold">Confirm Password:</span>
+                        <input type="password" id="confirmPassword">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Buttons - Orange -->
+            <div class="button-container">
+                <button type="submit" id="submit-btn">Submit</button>
+                <button type="button" id="reset-btn">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form validation
+        document.getElementById('submit-btn').addEventListener('click', function() {
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Basic validation
+            if (!firstName || !lastName) {
+                alert('Please enter both first and last name.');
+                return;
+            }
+            
+            if (!email) {
+                alert('Please enter your email address.');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            
+            // Check at least one position is selected
+            const positions = document.querySelectorAll('input[name="position"]:checked');
+            if (positions.length === 0) {
+                alert('Please select at least one position.');
+                return;
+            }
+            
+            // Check at least one language is selected
+            const languages = document.querySelectorAll('input[name="language"]:checked');
+            if (languages.length === 0) {
+                alert('Please select at least one programming language.');
+                return;
+            }
+            
+            if (!password) {
+                alert('Please enter a password.');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long.');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match.');
+                return;
+            }
+            
+            alert('Form submitted successfully!');
+        });
+        
+        // Reset form
+        document.getElementById('reset-btn').addEventListener('click', function() {
+            document.getElementById('firstName').value = '';
+            document.getElementById('lastName').value = '';
+            document.getElementById('month').value = '';
+            document.getElementById('day').value = '';
+            document.getElementById('year').value = '';
+            document.getElementById('age').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('confirmPassword').value = '';
+            
+            // Uncheck all checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            // Reset gender to male
+            document.getElementById('gender').value = 'male';
+        });
+        
+        // Date field auto-advance
+        document.getElementById('month').addEventListener('input', function() {
+            if (this.value.length === 2) {
+                document.getElementById('day').focus();
+            }
+        });
+        
+        document.getElementById('day').addEventListener('input', function() {
+            if (this.value.length === 2) {
+                document.getElementById('year').focus();
+            }
+        });
+        
+        // Allow only numbers in date fields
+        const dateFields = ['month', 'day', 'year'];
+        dateFields.forEach(fieldId => {
+            document.getElementById(fieldId).addEventListener('input', function() {
+                this.value = this.value.replace(/[^0-9]/g, '');
+            });
+        });
+        
+        // Age field validation
+        document.getElementById('age').addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            if (this.value !== '') {
+                const ageNum = parseInt(this.value);
+                if (ageNum > 120) {
+                    this.value = '120';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
